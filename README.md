@@ -1,15 +1,5 @@
-# stacks-mcp
+# Stacks MCP Wrapper
 
-To install dependencies:
+This is a wrapper around various Stacks HTTP APIs, using Cloudflare's Codemode library to provide a light MCP server interface to them.
 
-```bash
-bun install
-```
-
-To run:
-
-```bash
-bun run index.ts
-```
-
-This project was created using `bun init` in bun v1.3.8. [Bun](https://bun.com) is a fast all-in-one JavaScript runtime.
+To use the MCP server, add `https://stacks.slotwatch.dev/mcp` as an MCP server to your agent.
