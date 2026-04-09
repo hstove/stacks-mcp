@@ -4,11 +4,6 @@ import { createMcpHandler } from "agents/mcp";
 import { z } from "zod";
 import { API_SPECS, fetchSpec, type ApiSpec } from "./specs";
 
-interface Env {
-  LOADER: WorkerLoader;
-  HIRO_API_KEY?: string;
-}
-
 function buildRequestFn(specs: ApiSpec[], hiroApiKey?: string) {
   const specsByName = new Map(specs.map((s) => [s.name, s]));
 
