@@ -6,9 +6,10 @@ import { API_SPECS, fetchSpec, type ApiSpec } from "./specs";
 
 interface Env {
   LOADER: WorkerLoader;
+  HIRO_API_KEY?: string;
 }
 
-function buildRequestFn(specs: ApiSpec[]) {
+function buildRequestFn(specs: ApiSpec[], hiroApiKey?: string) {
   const specsByName = new Map(specs.map((s) => [s.name, s]));
 
   return async (opts: {
@@ -33,6 +34,9 @@ function buildRequestFn(specs: ApiSpec[]) {
     const headers: Record<string, string> = {};
     if (opts.contentType) headers["Content-Type"] = opts.contentType;
     else if (opts.body) headers["Content-Type"] = "application/json";
+    if (hiroApiKey && spec.baseUrl.includes("hiro.so")) {
+      headers["x-api-key"] = hiroApiKey;
+    }
 
     const res = await fetch(url.toString(), {
       method: opts.method,
@@ -173,7 +177,7 @@ async function createServer(env: Env): Promise<McpServer> {
     resolvedSpecs.set(name, resolveRefs(raw, raw));
   }
 
-  const requestFn = buildRequestFn(API_SPECS);
+  const requestFn = buildRequestFn(API_SPECS, env.HIRO_API_KEY);
 
   const server = new McpServer({
     name: "stacks-mcp",
