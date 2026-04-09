@@ -1,0 +1,12 @@
+{
+  "sources": [
+    {
+      "kind": "mcp",
+      "transport": "remote",
+      "name": "cloudflare-api",
+      "endpoint": "https://mcp.cloudflare.com/mcp",
+      "remoteTransport": "auto",
+      "namespace": "mcp_cloudflare_com"
+    }
+  ]
+}

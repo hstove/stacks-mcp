@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "cloudflare-docs": {
+      "type": "http",
+      "url": "https://docs.mcp.cloudflare.com/mcp"
+    },
+    "executor": {
+      "type": "http",
+      "url": "http://localhost:4788/mcp"
+    }
+  }
+}
