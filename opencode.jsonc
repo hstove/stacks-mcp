@@ -4,7 +4,7 @@
     "stacks": {
       "type": "remote",
       "url": "https://stacks.slotwatch.dev/mcp",
-      "enabled": true
-    }
-  }
+      "enabled": true,
+    },
+  },
 }

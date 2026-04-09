@@ -4,9 +4,7 @@
   "main": "src/index.ts",
   "compatibility_date": "2026-04-09",
   "compatibility_flags": ["nodejs_compat"],
-  "routes": [
-    { "pattern": "stacks.slotwatch.dev", "custom_domain": true }
-  ],
+  "routes": [{ "pattern": "stacks.slotwatch.dev", "custom_domain": true }],
   "worker_loaders": [
     {
       "binding": "LOADER",
